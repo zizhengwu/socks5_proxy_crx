@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Local SOCKS5 Proxy Options</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    body {
+      margin: 0;
+      padding: 12px;
+      min-width: 260px;
+      box-sizing: border-box;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-weight: 500;
+    }
+    input {
+      font: inherit;
+      padding: 5px 7px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    button {
+      font: inherit;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    #status {
+      min-height: 1.2em;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    #status.error {
+      color: #d93025;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <form id="proxy-form">
+    <label>
+      SOCKS5 Host
+      <input id="host" name="host" type="text" required autocomplete="off" spellcheck="false" placeholder="127.0.0.1">
+    </label>
+    <label>
+      Port
+      <input id="port" name="port" type="number" min="1" max="65535" step="1" required placeholder="9">
+    </label>
+    <button type="submit">Save &amp; Apply</button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+  <script src="options.js"></script>
+</body>
+</html>

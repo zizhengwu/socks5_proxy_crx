@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Local SOCKS5 Proxy",
+  "version": "1.0.0",
+  "description": "Minimal SOCKS5 proxy with WebRTC non-proxied UDP lockdown.",
+  "permissions": ["proxy", "privacy", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}
